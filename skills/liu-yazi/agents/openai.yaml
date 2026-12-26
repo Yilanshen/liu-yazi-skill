@@ -1,0 +1,4 @@
+interface:
+  display_name: "柳亚子 · 思想与诗文"
+  short_description: "从柳亚子的诗文、书信和日记查证原意，分期解读思想、模拟对话"
+  default_prompt: "请用 $liu-yazi 对读1949年春夏柳亚子的诗、书信与日记。他说要归隐，后来又做了什么？请分清当时愿望、实际行动和后人推论。"
