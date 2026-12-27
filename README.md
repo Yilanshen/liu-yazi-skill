@@ -1,26 +1,44 @@
 # 柳亚子 · 思想与诗文
 
-一个能查出处、辨异文、按年代拟答的中文 Agent Skill。可以用它对读柳亚子的诗词、书札和日记，也可以只用 Python 在本地查找诗句和日期。
+**[免安装体验《史料三问》](https://yilanshen.github.io/liu-yazi-skill/)**　·　[下载 v3.0.0](https://github.com/Yilanshen/liu-yazi-skill/releases/tag/v3.0.0)　·　[资料范围](skills/liu-yazi/references/method.md)　·　[使用规则](skills/liu-yazi/SKILL.md)
 
-*An evidence-based Chinese-language skill for studying Liu Yazi (1887–1958). It links poems, letters and diary entries to sources and marks reconstructed dialogue as fictional.*
+用柳亚子的诗词、书信和日记核对史实，比较他在不同年代如何看待同一个问题。这个中文 Agent Skill 可以按年份拟答，标明哪些是推演，也能用 Python 离线查到原书页码。
 
-[使用规则](skills/liu-yazi/SKILL.md) · [资料范围](skills/liu-yazi/references/method.md) · [版本与出处](skills/liu-yazi/references/editions.md) · [诗、信、日记对读](skills/liu-yazi/references/choices.md)
+**Liu Yazi · Thought and Poetry** is a Chinese-language skill for studying Liu Yazi (1887–1958). It traces changes in his views, links claims to sources and labels imagined replies.
 
-## 从一个问题开始
+## 柳亚子去过苏曼殊信里的红叶寺吗？
 
-**柳亚子去过苏曼殊信里提到的红叶寺吗？**
+**他打听过，这一趟没来得及去。** 答案藏在《乘桴集》里相隔三十多页的两条自注中。
 
-《乘桴集》里有两条线索。柳问当地友人，对方没听过这个寺名。临行时五岛又提出一处可能的地点，柳在自注里说没来得及亲访。所以可以说他追问过寺名，不能凭这两条写成他到过那里。见[印页2–3](https://upload.wikimedia.org/wikipedia/commons/c/c5/NCL-000797693_%E4%B9%98%E6%A1%B4%E9%9B%86.pdf#page=18)和[印页37](https://upload.wikimedia.org/wikipedia/commons/c/c5/NCL-000797693_%E4%B9%98%E6%A1%B4%E9%9B%86.pdf#page=53)。
+| 翻到原页 | 能核实什么 |
+| --- | --- |
+| [印页 3 · 示长井、德永](https://upload.wikimedia.org/wikipedia/commons/c/c5/NCL-000797693_%E4%B9%98%E6%A1%B4%E9%9B%86.pdf#page=19) | 柳亚子回忆苏曼殊来信相邀。他问了当地朋友，几个人都没听过这个寺名。 |
+| [印页 37 · 赠五岛安之丞](https://upload.wikimedia.org/wikipedia/commons/c/c5/NCL-000797693_%E4%B9%98%E6%A1%B4%E9%9B%86.pdf#page=53) | 临别时五岛指出一处可能的地点。柳亚子也写明，自己未及亲访。 |
 
-在仓库根目录运行下面的命令，可以自己找回这两条。
+如果你在写传记，写到“打听过寺址”就有了依据。两处寺名是否真指同一座寺，还要另查。
+
+[继续答题 →](https://yilanshen.github.io/liu-yazi-skill/) 《北行日记》开篇当天，船就开了吗？写旧诗的柳亚子，一直反对新诗吗？三道题都附出处，使用预设题解，无需账号或模型。
+
+## 在 Codex 中安装
+
+在要使用的项目目录里运行一行命令，按提示确认安装范围。需要 Node.js 和 npx，版本要求见 [skills CLI](https://github.com/vercel-labs/skills#readme)。
 
 ```sh
-python3 skills/liu-yazi/scripts/search.py 红叶寺 --only extra
+npx skills add Yilanshen/liu-yazi-skill --skill liu-yazi -a codex
 ```
 
-## 在 Codex 中使用
+<details>
+<summary>也可以手动安装 ZIP</summary>
 
-从 GitHub 的 **Code → Download ZIP** 下载并解压。将 [skills/liu-yazi](skills/liu-yazi) 整个目录复制到 Codex 的技能目录，默认位置为 `~/.codex/skills/liu-yazi`。请保留其中的 `agents`、`references` 和 `scripts` 子目录。若已装过旧版，先备份自己的修改。重启 Codex 后，在对话中输入 `$liu-yazi` 并附上问题。
+[下载 v3.0.0 ZIP](https://github.com/Yilanshen/liu-yazi-skill/archive/refs/tags/v3.0.0.zip) 并解压。将其中的 [skills/liu-yazi](skills/liu-yazi) 整个文件夹复制到 `~/.codex/skills/`，确认 `~/.codex/skills/liu-yazi/SKILL.md` 存在。已有旧版请先备份个人修改。两种安装方式任选其一。
+
+</details>
+
+重启 Codex，在相应项目里试着提问。
+
+> $liu-yazi 我在写柳亚子年表，可以写“游红叶寺”吗？请对读《乘桴集》两条自注，标出印页，再改成一句有依据的话。
+
+## 还可以怎么问
 
 > $liu-yazi 请核查1949年2月26日至28日，哪天换日记本、哪天登船、哪天启航？分开列出编者说明和同行人的记录。
 
@@ -30,7 +48,13 @@ python3 skills/liu-yazi/scripts/search.py 红叶寺 --only extra
 
 ## 离线查资料
 
-普通检索只用 Python 3 标准库，无须模型、账户或网络。中文关键词可以用空格组合，结果含文件行号或原页链接。查阅外部影印页需要联网。
+下载并解压上面的 ZIP，在仓库根目录运行。普通检索只需 Python 3 标准库，无须安装 Skill 或登录账号。打开影印页需要联网。
+
+```sh
+python3 skills/liu-yazi/scripts/search.py 红叶寺 --only extra
+```
+
+这条命令会找到 F004 和 F071，各带一处影印链接。F004 从印页 2 起，相关自注在下一页。也可以用空格组合关键词，按日期查记录。
 
 ```sh
 python3 skills/liu-yazi/scripts/search.py 分湖便是子陵滩 --only poems
@@ -46,6 +70,8 @@ python3 skills/liu-yazi/scripts/search.py 答大慈 --only extra
 | [日记](skills/liu-yazi/references/diary.md) · [同行人记录](skills/liu-yazi/references/diary-checks.md) | 24组日期和事件，区分当日记录、转述和旁证 |
 | [《乘桴集》](skills/liu-yazi/references/chengfu.md) · [两书篇目](skills/liu-yazi/references/books.md) | 东渡诗词、《怀旧集》和《南社纪略》的影印定位 |
 
+[版本与出处](skills/liu-yazi/references/editions.md) · [诗、信、日记对读](skills/liu-yazi/references/choices.md)
+
 ### 阅读边界
 
 - 第三版含863条离线检索记录，计数单位有页、题和篇，同一作品可能在不同来源重现。字对命中只用于找候选页，引用前请回看原件。
@@ -55,6 +81,6 @@ python3 skills/liu-yazi/scripts/search.py 答大慈 --only extra
 
 ## 校验与勘误
 
-在仓库根目录执行 `python3 tests/check.py`，可离线检查索引、内部链接和检索样例。若发现误字、系年或归属问题，欢迎在 Issues 中给出篇名、底本、页码或可公开访问的出处，并说明建议修改的判断。请勿上传私人信件或无权分享的全文。
+在仓库根目录执行 `python3 tests/check.py`，可离线检查索引、内部链接和检索样例。如果这次查证帮到了你，欢迎给项目点个 Star。若发现误字、系年或归属问题，欢迎在 [Issues](https://github.com/Yilanshen/liu-yazi-skill/issues) 中给出篇名、底本、页码或可公开访问的出处，并说明建议修改的判断。请勿上传私人信件或无权分享的全文。
 
 方法参考[女娲](https://github.com/alchaincyf/nuwa-skill)和 [Historical Persona Distiller](https://github.com/111pointer111/claude-marketplace/tree/main/skills/historical-persona-distiller)。本项目独立整理，使用时不依赖这些仓库。
